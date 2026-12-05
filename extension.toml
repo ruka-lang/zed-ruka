@@ -10,4 +10,4 @@ repository = "https://github.com/ruka-lang/zed-ruka"
 # update `rev` to the new commit.
 [grammars.ruka]
 repository = "https://github.com/ruka-lang/tree-sitter-ruka"
-rev = "b0c2b05575449cede23f925488c806230b459f2b"
+rev = "36572de9deed4676e3dcbcffabf1d0dfa2a7622c"
