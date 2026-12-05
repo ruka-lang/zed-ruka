@@ -6,10 +6,8 @@ schema_version = 1
 authors = ["Devon James Webb"]
 repository = "https://github.com/ruka-lang/zed-ruka"
 
-# Zed builds the grammar from a git commit. While developing locally this
-# points at the sibling checkout: commit tree-sitter-ruka (including the
-# generated src/ files), then set `rev` to that commit. Once the grammar is
-# published, switch `repository` to its GitHub URL.
+# Zed builds the grammar from this commit. After pushing a grammar change,
+# update `rev` to the new commit.
 [grammars.ruka]
-repository = "file:///Users/dwclake/ruka-lang/tree-sitter-ruka"
-rev = "933b2ed6a2f75fbd3b2b7626611828a2d1b15504"
+repository = "https://github.com/ruka-lang/tree-sitter-ruka"
+rev = "b0c2b05575449cede23f925488c806230b459f2b"

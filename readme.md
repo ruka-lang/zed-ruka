@@ -6,11 +6,7 @@ Zed support for the `Ruka` programming language: syntax highlighting, bracket ma
 
 ## Install locally
 
-1. Commit `tree-sitter-ruka`, including the generated `src/` files. Zed builds the grammar from a git commit, not from the working tree.
-2. In `extension.toml`, set `rev` under `[grammars.ruka]` to that commit.
-3. In Zed, run `zed: install dev extension` and choose this folder.
-
-Repeat steps 1 and 2 whenever the grammar changes.
+In Zed, run `zed: install dev extension` and choose this folder. Zed builds the grammar from the [tree-sitter-ruka](https://github.com/ruka-lang/tree-sitter-ruka) commit named by `rev` in `extension.toml`; after pushing a grammar change, update `rev` and reinstall.
 
 ## Queries
 
