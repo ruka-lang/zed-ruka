@@ -1,0 +1,15 @@
+id = "ruka"
+name = "Ruka"
+description = "Ruka language support: syntax highlighting, brackets, indentation, and outline."
+version = "0.1.0"
+schema_version = 1
+authors = ["Devon James Webb"]
+repository = "https://github.com/ruka-lang/zed-ruka"
+
+# Zed builds the grammar from a git commit. While developing locally this
+# points at the sibling checkout: commit tree-sitter-ruka (including the
+# generated src/ files), then set `rev` to that commit. Once the grammar is
+# published, switch `repository` to its GitHub URL.
+[grammars.ruka]
+repository = "file:///Users/dwclake/ruka-lang/tree-sitter-ruka"
+rev = "933b2ed6a2f75fbd3b2b7626611828a2d1b15504"
