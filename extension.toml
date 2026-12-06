@@ -1,7 +1,7 @@
 id = "ruka"
 name = "Ruka"
-description = "Ruka language support: syntax highlighting, brackets, indentation, and outline."
-version = "0.1.0"
+description = "Ruka language support"
+version = "0.1.1"
 schema_version = 1
 authors = ["Devon James Webb"]
 repository = "https://github.com/ruka-lang/zed-ruka"
@@ -10,4 +10,4 @@ repository = "https://github.com/ruka-lang/zed-ruka"
 # update `rev` to the new commit.
 [grammars.ruka]
 repository = "https://github.com/ruka-lang/tree-sitter-ruka"
-rev = "be44b49131409208dc87882302c835e3d98d13de"
+rev = "fde9e32378edfac399130c03d00463b9eb0341fa"
