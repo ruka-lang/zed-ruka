@@ -1,7 +1,7 @@
 id = "ruka"
 name = "Ruka"
 description = "Ruka language support"
-version = "0.1.1"
+version = "0.1.2"
 schema_version = 1
 authors = ["Devon James Webb"]
 repository = "https://github.com/ruka-lang/zed-ruka"
@@ -11,3 +11,8 @@ repository = "https://github.com/ruka-lang/zed-ruka"
 [grammars.ruka]
 repository = "https://github.com/ruka-lang/tree-sitter-ruka"
 rev = "3b012055ca17c72f8d5a653d9fa157e219fc2ecb"
+
+# The language server is the `ruka` tool, started as `ruka lsp` by src/lib.rs.
+[language_servers.ruka]
+name = "Ruka"
+languages = ["Ruka"]

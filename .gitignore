@@ -1,2 +1,6 @@
 # Built by Zed when installing the dev extension
 grammars/
+
+# Built by cargo, and by Zed when installing the dev extension
+target/
+extension.wasm

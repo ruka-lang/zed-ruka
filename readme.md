@@ -2,11 +2,29 @@
 [![License: APACHE](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) |
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Zed support for the `Ruka` programming language: syntax highlighting, bracket matching, auto-indentation, and the outline panel.
+Zed support for the `Ruka` programming language: syntax highlighting, bracket matching, auto-indentation, the outline panel, and the language server.
 
 ## Install locally
 
 In Zed, run `zed: install dev extension` and choose this folder. Zed builds the grammar from the [tree-sitter-ruka](https://github.com/ruka-lang/tree-sitter-ruka) commit named by `rev` in `extension.toml`; after pushing a grammar change, update `rev` and reinstall.
+
+Zed also compiles `src/lib.rs` to WebAssembly when it installs the extension, which needs Rust installed through [rustup](https://rustup.rs).
+
+## Language server
+
+With the `ruka` tool on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`. It shows the errors `ruka check` would report as you type, goes to where a name is declared, and shows a name's type and doc comment on hover.
+
+To use a `ruka` that is not on the `PATH`, name it in Zed's settings:
+
+```json
+{
+    "lsp": {
+        "ruka": {
+            "binary": { "path": "/Users/you/src/ruka/bin/ruka" }
+        }
+    }
+}
+```
 
 ## Queries
 
