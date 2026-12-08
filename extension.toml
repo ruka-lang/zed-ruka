@@ -10,7 +10,7 @@ repository = "https://github.com/ruka-lang/zed-ruka"
 # update `rev` to the new commit.
 [grammars.ruka]
 repository = "https://github.com/ruka-lang/tree-sitter-ruka"
-rev = "3b012055ca17c72f8d5a653d9fa157e219fc2ecb"
+rev = "6c6d84b0ecc2a3ab38eec2664d4a9684a7a35828"
 
 # The language server is the `ruka` tool, started as `ruka lsp` by src/lib.rs.
 [language_servers.ruka]
