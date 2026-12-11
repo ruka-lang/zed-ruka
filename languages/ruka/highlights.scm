@@ -41,7 +41,7 @@
 
 (self) @variable.special
 
-; Prelude names (`@name`) are values unless they are called.
+; Prelude names (`$name`) are values unless they are called.
 (prelude_identifier) @variable.special
 
 (call_expression
