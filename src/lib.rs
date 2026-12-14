@@ -1,11 +1,14 @@
 //! The part of the Ruka extension that is code: it tells Zed how to start the
-//! language server, which is the `ruka` tool run as `ruka lsp`.
+//! language server, which is the `ruka` tool run as `ruka lsp`, and gives the
+//! server its settings.
 //!
 //! Zed compiles this to WebAssembly when the extension is installed. Everything
 //! else the extension does, highlighting, indentation and the outline, is in
 //! `languages/ruka/` and needs no code.
 
-use zed_extension_api::{self as zed, settings::LspSettings, LanguageServerId, Result, Worktree};
+use zed_extension_api::{
+    self as zed, serde_json, settings::LspSettings, LanguageServerId, Result, Worktree,
+};
 
 /// The name the language server has in `extension.toml` and in Zed's settings.
 const SERVER: &str = "ruka";
@@ -48,6 +51,34 @@ impl zed::Extension for RukaExtension {
             args: arguments,
             env: worktree.shell_env(),
         })
+    }
+
+    /// The options the server starts with: those under `lsp.ruka.initialization_options`
+    /// in Zed's settings, or else its settings under `lsp.ruka.settings`, which say
+    /// which inlay hints it gives.
+    fn language_server_initialization_options(
+        &mut self,
+        _server: &LanguageServerId,
+        worktree: &Worktree,
+    ) -> Result<Option<serde_json::Value>> {
+        let settings = LspSettings::for_worktree(SERVER, worktree).ok();
+
+        Ok(settings.and_then(|settings| settings.initialization_options.or(settings.settings)))
+    }
+
+    /// The settings the server asks Zed for, as the section `ruka`: what Zed's
+    /// settings hold under `lsp.ruka.settings`.
+    fn language_server_workspace_configuration(
+        &mut self,
+        _server: &LanguageServerId,
+        worktree: &Worktree,
+    ) -> Result<Option<serde_json::Value>> {
+        let settings = LspSettings::for_worktree(SERVER, worktree)
+            .ok()
+            .and_then(|settings| settings.settings)
+            .unwrap_or_else(|| serde_json::json!({}));
+
+        Ok(Some(serde_json::json!({ SERVER: settings })))
     }
 }
 

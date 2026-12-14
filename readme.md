@@ -12,7 +12,7 @@ Zed also compiles `src/lib.rs` to WebAssembly when it installs the extension, wh
 
 ## Language server
 
-With the `ruka` tool on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`. It shows the errors `ruka check` would report as you type, goes to where a name is declared, and shows a name's type and doc comment on hover.
+With the `ruka` tool on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`. It shows the errors `ruka check` would report as you type, goes to where a name is declared, shows a name's type and doc comment on hover, and gives inlay hints.
 
 To use a `ruka` that is not on the `PATH`, name it in Zed's settings:
 
@@ -21,6 +21,30 @@ To use a `ruka` that is not on the `PATH`, name it in Zed's settings:
     "lsp": {
         "ruka": {
             "binary": { "path": "/Users/you/src/ruka/bin/ruka" }
+        }
+    }
+}
+```
+
+The inlay hints are the type of a name, of a parameter and of what a pattern binds, where the code does not write it, and the name of the parameter each argument of a call is for. Zed shows inlay hints when they are switched on, for every language or for Ruka alone. The server gives every kind unless its settings switch one off:
+
+```json
+{
+    "languages": {
+        "Ruka": {
+            "inlay_hints": { "enabled": true }
+        }
+    },
+    "lsp": {
+        "ruka": {
+            "settings": {
+                "inlayHints": {
+                    "types": true,
+                    "parameterTypes": true,
+                    "patterns": true,
+                    "parameterNames": false
+                }
+            }
         }
     }
 }
