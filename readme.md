@@ -12,7 +12,7 @@ Zed also compiles `src/lib.rs` to WebAssembly when it installs the extension, wh
 
 ## Language server
 
-With the `ruka` tool on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`. It shows the errors `ruka check` would report as you type, goes to where a name is declared, shows a name's type and doc comment on hover, and gives inlay hints.
+With the `ruka` tool on your `PATH`, opening a Ruka file starts its language server, `ruka lsp`. It shows the errors `ruka check` would report as you type, goes to where a name is declared, shows a name's type and doc comment on hover, finds references, renames, completes fields, methods and tags, and gives inlay hints.
 
 To use a `ruka` that is not on the `PATH`, name it in Zed's settings:
 
